@@ -161,3 +161,10 @@ cython_debug/
 
 .ruff_cache/
 *.zip
+# ---- 数据集与训练产物(体积过大, 可用脚本重新生成) ----
+data/
+runs/
+*.npy
+*.pkl
+*.pt
+*.txt.gz

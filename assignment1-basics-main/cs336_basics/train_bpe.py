@@ -1,7 +1,6 @@
-"""BPE tokenizer training (最简写法版本)。
+"""BPE tokenizer training 。
 
-本文件刻意只用最基础的 Python 语法: 普通 for 循环、if 判断、list、dict。
-不使用推导式、lambda、zip、enumerate、Counter 等简写工具, 方便逐行理解。
+
 
 核心数据结构:
 - words:  list[list[bytes]]   每个元素是一个 pre-token(预分词单元), 内容是字节 token 的列表

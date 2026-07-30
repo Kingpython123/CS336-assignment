@@ -33,6 +33,19 @@ module-root = ""
 package = true
 python-preference = "managed"
 
+# PyTorch 的 CUDA 版轮子不发在 PyPI 上, 只发在官方自建的仓库里。
+# explicit = true 表示"只有明确指定用这个源的包才从这里取",
+# 其他包仍然走默认的 PyPI, 不会被这个源影响。
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+# 指定 torch 从上面那个源安装, 这样 uv sync / uv run 都会装 CUDA 版,
+# 不会再把它回滚成 PyPI 上的 CPU 版。
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
 [tool.pytest.ini_options]
 log_cli = true
 log_cli_level = "WARNING"

@@ -161,3 +161,17 @@ cython_debug/
 
 .ruff_cache/
 *.zip
+
+# ---- 本项目额外忽略 ----
+# 训练数据和编码产物(可由 cs336_basics/prepare_data.py 重新生成)
+data/
+*.npy
+*.pkl
+
+# 训练输出(checkpoint 单个约 260 MB, 远超 GitHub 限制)
+# 实验记录已另存到 results/ 目录
+runs/
+*.pt
+
+# 个人笔记 PDF(不公开)
+bbb01be6-526c-4522-9949-1ecef1cc1fc7_Transformer_.pdf
